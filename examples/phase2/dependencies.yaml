@@ -1,0 +1,4 @@
+dependencies:
+  - before_step: 2
+    after_step: 3
+    reason: Update the payment policy before removing the old Pod.

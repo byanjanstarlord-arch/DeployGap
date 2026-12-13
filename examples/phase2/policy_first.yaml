@@ -1,0 +1,4 @@
+dependencies:
+  - before_step: 2
+    after_step: 1
+    reason: Apply payment ingress protection before creating payment-v2.

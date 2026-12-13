@@ -1,0 +1,7 @@
+dependencies:
+  - before_step: 1
+    after_step: 2
+  - before_step: 2
+    after_step: 3
+  - before_step: 3
+    after_step: 1

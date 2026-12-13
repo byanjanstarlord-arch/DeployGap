@@ -1,0 +1,4 @@
+dependencies:
+  - before_step: 1
+    after_step: 2
+    reason: Remove the old policy before adding its replacement.

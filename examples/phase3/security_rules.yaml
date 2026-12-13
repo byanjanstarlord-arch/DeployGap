@@ -1,0 +1,19 @@
+rules:
+  - id: PAYMENT_PROTECTION
+    description: Deny unapproved modeled payment connections.
+    source_namespace_selector: {matchLabels: {kubernetes.io/metadata.name: web}}
+    target_namespace_selector: {matchLabels: {kubernetes.io/metadata.name: payments}}
+    target_selector: {matchLabels: {app: payment}}
+    allowed_source_selector: {matchLabels: {role: frontend}}
+    protocol: TCP
+    port: 8080
+    assertion: only_allowed_connections
+  - id: FRONTEND_PAYMENT_REQUIRED
+    description: Require modeled frontend access to the payment Pod.
+    source_namespace_selector: {matchLabels: {kubernetes.io/metadata.name: web}}
+    target_namespace_selector: {matchLabels: {kubernetes.io/metadata.name: payments}}
+    target_selector: {matchLabels: {app: payment}}
+    required_source_selector: {matchLabels: {role: frontend}}
+    protocol: TCP
+    port: 8080
+    assertion: required_connections_allowed

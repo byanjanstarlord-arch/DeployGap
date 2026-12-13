@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deploygap"
+version = "0.1.0"
+description = "Replay local Kubernetes configurations and check for ingress policy violations."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+deploygap = "deploygap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["deploygap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

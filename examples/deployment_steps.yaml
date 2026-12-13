@@ -1,0 +1,20 @@
+steps:
+  - name: Create payment-v2
+    action: apply
+    source: after
+    kind: Pod
+    namespace: default
+    resource_name: payment-v2
+
+  - name: Update payment policy
+    action: apply
+    source: after
+    kind: NetworkPolicy
+    namespace: default
+    resource_name: payment-ingress
+
+  - name: Remove payment-v1
+    action: delete
+    kind: Pod
+    namespace: default
+    resource_name: payment-v1

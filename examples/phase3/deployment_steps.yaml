@@ -1,0 +1,12 @@
+steps:
+  - name: Remove old frontend allow policy
+    action: delete
+    kind: NetworkPolicy
+    namespace: payments
+    resource_name: allow-frontend-old
+  - name: Apply replacement frontend allow policy
+    action: apply
+    source: after
+    kind: NetworkPolicy
+    namespace: payments
+    resource_name: allow-frontend-new

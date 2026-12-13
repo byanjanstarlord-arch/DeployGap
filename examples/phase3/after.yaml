@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: frontend
+  namespace: web
+  labels: {role: frontend}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: visitor
+  namespace: web
+  labels: {role: visitor}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: payment
+  namespace: payments
+  labels: {app: payment}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: isolate-payment
+  namespace: payments
+spec:
+  podSelector: {matchLabels: {app: payment}}
+  policyTypes: [Ingress]
+  ingress: []
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-egress
+  namespace: web
+spec:
+  podSelector:
+    matchExpressions:
+      - {key: role, operator: In, values: [frontend]}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: payments}
+          podSelector: {matchLabels: {app: payment}}
+      ports: [{port: 8080}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-new
+  namespace: payments
+spec:
+  podSelector: {matchLabels: {app: payment}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: {matchLabels: {environment: production}}
+          podSelector: {matchLabels: {role: frontend}}
+      ports: [{port: 8080}]

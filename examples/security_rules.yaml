@@ -1,0 +1,13 @@
+rules:
+  - id: PAYMENT_INGRESS_001
+    description: Only frontend Pods may send ingress traffic to payment Pods on TCP port 8080.
+    namespace: default
+    target_selector:
+      matchLabels:
+        app: payment
+    allowed_source_selector:
+      matchLabels:
+        role: frontend
+    protocol: TCP
+    port: 8080
+    assertion: only_allowed_sources
